@@ -1,0 +1,3 @@
+plugins { id 'java-library' }
+
+// Institution-specific accounting and data models belong to their service.

@@ -1,0 +1,11 @@
+// 여러 기관 API의 결과를 화면용으로 조합할 대시보드 백엔드다.
+// 은행·거래소 등의 데이터베이스를 직접 공유하지 않고, 추후 client를 통해 조회한다.
+plugins { id 'org.springframework.boot' }
+
+dependencies {
+    implementation project(':libs:common')
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}

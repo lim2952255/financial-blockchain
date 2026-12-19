@@ -1,0 +1,24 @@
+// 이 파일은 bank-service 모듈에만 적용되는 설정파일이다.
+// Boot 플러그인이 bootRun(실행)과 bootJar(독립 실행 JAR) 작업을 추가한다. 즉 해당 bank-service 모듈을 JAR 파일로 빌드하거나 JVM에서 실행할 수 있게 된다.
+plugins { id 'org.springframework.boot' }
+
+dependencies {
+    // 이 설정은 은행 서비스가 libs:common 모듈의 코드를 사용할 수 있게 하는 의존성이다.
+    // 은행 서비스를 빌드할 때 Gradle이 필요한 common 코드도 함께 빌드하고, 은행 서비스의 실행 환경에 포함된다.
+    implementation project(':libs:common')
+
+    // 은행 서비스에서 사용할 HTTP API, JPA, 입력값 검증 기능이다.
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    // 추후 Besu 같은 EVM 네트워크와 통신할 때 사용할 라이브러리다.
+    implementation 'org.web3j:core:4.12.0'
+
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+    runtimeOnly 'com.mysql:mysql-connector-j'
+
+    // 은행 서비스의 src/test 코드에서 사용할 테스트 라이브러리다.
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}

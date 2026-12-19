@@ -1,0 +1,11 @@
+.gradle/
+build/
+**/build/
+.idea/
+*.iml
+.env
+.DS_Store
+node_modules/
+frontend/dist/
+.omc/
+.omx/

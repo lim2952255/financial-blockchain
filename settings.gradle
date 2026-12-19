@@ -1,0 +1,16 @@
+// 이 파일은 Gradle이 어떤 하위 프로젝트를 함께 관리할지 결정한다.
+// include에 등록된 각 프로젝트들은 독립적인 Gradle 프로젝트가 된다.
+rootProject.name = 'financial-blockchain'
+
+// 공통 속성 및 기능들을 관리할 라이브러리 모듈이다
+// 여러 gradle 프로젝트에서 해당 모듈의 공통 기능들을 활용한다.
+include 'libs:common'
+
+// services:bank-service -> services/bank-service 폴더의 build.gradle
+// 각 서비스는 자신의 src/main, src/test를 가지며 gradle 프로젝트로 인식된다.
+include 'services:bank-service', 'services:broker-service', 'services:krx-service'
+include 'services:ksd-service', 'services:kftc-service', 'services:bok-service'
+
+// 화면에 필요한 기관별 상태를 모아 제공하는 별도 Spring Boot 서비스다.
+include 'services:dashboard-service'
+
